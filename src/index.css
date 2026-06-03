@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gov-blue:   #0038A8;
+    --gov-navy:   #0B1F3A;
+    --gov-red:    #CE1126;
+    --gov-gold:   #F4B400;
+  }
+
+  * { @apply transition-colors duration-200; }
+
+  body {
+    @apply font-sans bg-slate-50 text-slate-800 dark:bg-[#0a1628] dark:text-slate-100;
+    font-feature-settings: "cv02","cv03","cv04","cv11";
+  }
+
+  h1,h2,h3 { @apply font-display; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-200 dark:bg-slate-700 rounded-full; }
+}
+
+@layer components {
+  /* ─── Buttons ─────────────────────────────────── */
+  .btn-primary {
+    @apply bg-gov-blue hover:bg-gov-blue-light text-white font-semibold
+           px-5 py-2.5 rounded-xl transition-all duration-200
+           shadow-sm hover:shadow-md active:scale-95
+           inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700
+           text-slate-700 dark:text-slate-200 font-semibold px-5 py-2.5 rounded-xl
+           hover:bg-slate-50 dark:hover:bg-slate-700/70 transition-all duration-200
+           inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-danger {
+    @apply bg-gov-red hover:bg-red-700 text-white font-semibold
+           px-5 py-2.5 rounded-xl transition-all duration-200 inline-flex items-center gap-2;
+  }
+
+  /* ─── Cards ───────────────────────────────────── */
+  .card {
+    @apply bg-white dark:bg-slate-800/80 rounded-2xl
+           shadow-sm border border-slate-100 dark:border-slate-700/60 p-6;
+  }
+  .card-sm {
+    @apply bg-white dark:bg-slate-800/80 rounded-xl
+           shadow-sm border border-slate-100 dark:border-slate-700/60 p-4;
+  }
+
+  /* ─── Forms ───────────────────────────────────── */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600
+           bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100
+           focus:outline-none focus:ring-2 focus:ring-gov-blue/30 focus:border-gov-blue
+           placeholder-slate-400 transition-all text-sm;
+  }
+  .input-error { @apply border-gov-red focus:ring-gov-red/30 focus:border-gov-red; }
+  .label { @apply block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5; }
+
+  /* ─── Badges ──────────────────────────────────── */
+  .badge       { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+  .badge-active    { @apply badge bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400; }
+  .badge-closed    { @apply badge bg-red-100     text-red-700     dark:bg-red-900/40     dark:text-red-400; }
+  .badge-expired   { @apply badge bg-slate-100   text-slate-600   dark:bg-slate-700      dark:text-slate-300; }
+  .badge-indefinite{ @apply badge bg-blue-100    text-gov-blue    dark:bg-blue-900/40    dark:text-blue-400; }
+  .badge-pending   { @apply badge bg-yellow-100  text-yellow-700  dark:bg-yellow-900/40  dark:text-yellow-400; }
+  .badge-approved  { @apply badge bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400; }
+  .badge-rejected  { @apply badge bg-red-100     text-red-700     dark:bg-red-900/40     dark:text-red-400; }
+
+  /* ─── Sidebar ─────────────────────────────────── */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl
+           text-slate-300 hover:bg-white/10 hover:text-white
+           transition-all font-medium text-sm;
+  }
+  .sidebar-link.active {
+    @apply bg-white/15 text-white;
+  }
+  .sidebar-link-sub {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg
+           text-slate-400 hover:bg-white/8 hover:text-slate-200
+           transition-all text-xs font-medium;
+  }
+}
+
+/* ── Hero gradient ───────────────────────────────── */
+.hero-bg {
+  background: linear-gradient(135deg, #0B1F3A 0%, #0038A8 55%, #CE1126 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 25% 60%, rgba(0,56,168,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 20%, rgba(206,17,38,0.25) 0%, transparent 50%);
+  animation: heroShift 9s ease-in-out infinite alternate;
+}
+@keyframes heroShift {
+  from { opacity: 0.7; transform: scale(1);    }
+  to   { opacity: 1;   transform: scale(1.04); }
+}
+
+/* ── Wave divider ────────────────────────────────── */
+.wave-bottom {
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  line-height: 0;
+}
+
+/* ── Glassmorphism card ──────────────────────────── */
+.glass-card {
+  background: rgba(255,255,255,0.11);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 1rem;
+}
+
+/* ── Progress bar animation ──────────────────────── */
+@keyframes progressFill { from { width: 0; } }
+.progress-animated { animation: progressFill 1s ease-out forwards; }
+
+/* ── Chat bubbles ────────────────────────────────── */
+.bubble-sent {
+  @apply bg-gov-blue text-white rounded-2xl rounded-br-sm px-4 py-2.5 max-w-xs ml-auto text-sm;
+}
+.bubble-received {
+  @apply bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-100
+         rounded-2xl rounded-bl-sm px-4 py-2.5 max-w-xs text-sm;
+}
+
+/* ── Skeleton loader ─────────────────────────────── */
+.skeleton {
+  @apply bg-slate-200 dark:bg-slate-700/70 rounded-lg animate-pulse;
+}
+
+/* ── Page entrance ───────────────────────────────── */
+.page-enter { animation: slideUp 0.3s ease-out; }
+
+/* ── Notification dot ────────────────────────────── */
+.notif-dot {
+  @apply absolute -top-0.5 -right-0.5 w-2 h-2 bg-gov-red rounded-full;
+}
+
+/* ── Dark sidebar ────────────────────────────────── */
+.sidebar-dark {
+  background: linear-gradient(180deg, #0B1F3A 0%, #0d2748 100%);
+}
+
+/* ── Input file button ───────────────────────────── */
+input[type="file"]::file-selector-button {
+  @apply btn-secondary py-1.5 px-3 text-xs cursor-pointer mr-3;
+}
+
+/* ── Focus-visible ───────────────────────────────── */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-gov-blue;
+}
